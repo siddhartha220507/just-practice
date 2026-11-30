@@ -1,5 +1,4 @@
 const userModel = require("../models/user.model")
-const postModel = require("../models/post.model")
 
 const bcrypt = require('bcryptjs');
 
