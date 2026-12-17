@@ -3,6 +3,7 @@ const ImageKit = require("@imagekit/nodejs");
 const { toFile } = require("@imagekit/nodejs");
 const jwt = require("jsonwebtoken")
 const identifyUser = require("../middlewares/auth.middleware")
+const likeModel = require("../models/like.model")
 
 const imagekit = new ImageKit({
     publicKey: process.env.IMAGEKIT_PUBLIC_KEY,
@@ -68,4 +69,33 @@ const getPostsDetailsController = async (req, res) => {
     })
 }
 
-module.exports = { createPostController, getPostsController, getPostsDetailsController };
+async function createLikeController(req, res) {
+    const username = req.user.username
+    const postId = req.params.postId
+
+    const post = await postModel.findById(postId)
+    if(!post){
+        return res.status(404).json({
+            message: "post not found"
+        })
+    }
+    const isLiked = await likeModel.findOne({ post: postId, user: username })
+    if(isLiked){
+        return res.status(400).json({
+            message: "You have already liked this post"
+        })
+    }
+    const like = await likeModel.create({
+        post: postId,
+        user: username
+    })
+
+    
+
+    res.status(201).json({
+        message: "post liked successfully",
+        like
+    })
+}
+
+module.exports = { createPostController, getPostsController, getPostsDetailsController, createLikeController };
