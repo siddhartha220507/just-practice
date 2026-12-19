@@ -1,0 +1,17 @@
+import {BrowserRouter , Routes , Route} from 'react-router-dom'
+import Register from './features/auth/pages/register.jsx'
+import Login from './features/auth/pages/login.jsx'
+
+function AppRoutes(){
+    return(
+        <BrowserRouter>
+            <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+            </Routes>
+        </BrowserRouter>
+
+    )
+}
+
+export default AppRoutes;
