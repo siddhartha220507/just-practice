@@ -98,4 +98,14 @@ async function createLikeController(req, res) {
     })
 }
 
-module.exports = { createPostController, getPostsController, getPostsDetailsController, createLikeController };
+async function getFeedController(req, res) {
+    const posts = await postModel.find().populate("user")
+
+    res.status(200).json({
+        message: "posts fetched successfully",
+        posts
+    })
+
+
+}
+module.exports = { createPostController, getPostsController, getPostsDetailsController, createLikeController, getFeedController };

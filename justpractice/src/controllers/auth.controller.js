@@ -12,12 +12,13 @@ async function registerController(req, res){
             {username},
             {email},
         ]
-    })
+    }).select("+password")
     if (isUserAlreadyexists){
         return res.status(409)
             .json({message: "User already exists " + (isUserAlreadyexists.email == email ? "Email already exists" : "Username already exists")})
         
     }
+    
   
     const hashedPassword = await bcrypt.hash(password, 10);
 
