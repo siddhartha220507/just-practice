@@ -8,7 +8,9 @@ const api = axios.create({
 
 export async function getFeed() {
 
-    const response = await api.get('/post/feed')
-    return response.data
 
+    const response = await api.get('/api/posts/feed')
+    return response.data
+    
+    
 }

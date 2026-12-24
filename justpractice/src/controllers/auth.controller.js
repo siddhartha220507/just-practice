@@ -28,7 +28,7 @@ async function registerController(req, res){
         password: hashedPassword,
         bio,
         profileImage
-    })
+    }).select("+password")
 
     const token = jwt.sign({id: user._id, username: user.username}, process.env.JWT_SECRET, {expiresIn: "1d"})
 
@@ -60,7 +60,7 @@ async function loginController (req, res){
                 email: email
             }
         ]
-    })
+    }).select("+password")
     if(!user){
         res.status(404).json({
             message:"user not found"
