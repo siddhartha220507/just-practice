@@ -99,6 +99,7 @@ async function createLikeController(req, res) {
 }
 
 async function getFeedController(req, res) {
+    const user = req.user
     const posts = await Promise.all((await postModel.find().populate("user").lean())
 
     .map(async (post) =>{
@@ -106,7 +107,8 @@ async function getFeedController(req, res) {
             user: req.user.username,
             post: post._id
         })
-        return post.isLiked = Boolean(isLiked)
+        post.isLiked = Boolean(isLiked)
+        return post
     }))
 
     res.status(200).json({

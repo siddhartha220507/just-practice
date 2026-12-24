@@ -22,7 +22,7 @@ const feed = () => {
       <div className="feed">
        <div className="posts">
         {feed.map(post=>{
-          return <Post key={post._id} user={post.user} post={post} likes={post.likes} /> 
+          return <Post key={post._id} user={post.user} post={post} /> 
         })}
        </div>
       </div>
